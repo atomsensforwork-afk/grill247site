@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grill 247 — Шаурма, гриль и доставка в Москве</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:    #0E0E0C;
+  --black2:   #161614;
+  --black3:   #1E1E1B;
+  --g-dark:   #1B5E20;
+  --g-mid:    #2E7D32;
+  --g-bright: #43A047;
+  --f-red:    #C0392B;
+  --f-orange: #D85A30;
+  --f-amber:  #EF9F27;
+  --white:    #FFFFFF;
+  --muted:    #A8A89E;
+  --faint:    rgba(255,255,255,0.06);
+  --border:   rgba(255,255,255,0.09);
+  --border2:  rgba(255,255,255,0.18);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Manrope', sans-serif; background: var(--black); color: var(--white); min-height: 100vh; }
+
+/* NAVBAR */
+.navbar {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(14,14,12,0.94); backdrop-filter: blur(16px);
+  border-bottom: 2px solid var(--g-dark);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 68px;
+}
+.nav-logo { text-decoration: none; display: flex; align-items: center; }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  color: var(--muted); text-decoration: none;
+  font-family: 'Unbounded', sans-serif; font-size: 10px;
+  font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-del-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--g-mid); color: var(--white);
+  padding: 9px 20px; border-radius: 6px;
+  font-family: 'Unbounded', sans-serif; font-size: 10px;
+  font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; transition: background 0.2s; white-space: nowrap;
+}
+.nav-del-btn:hover { background: var(--g-bright); }
+
+/* HERO */
+.hero {
+  position: relative; min-height: 90vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 4rem 5rem; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(105deg, rgba(27,94,32,0.22) 0%, transparent 45%),
+    radial-gradient(ellipse 55% 60% at 80% 50%, rgba(192,57,43,0.14) 0%, transparent 65%),
+    var(--black);
+}
+/* Diagonal logo bands */
+.hero-bands {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
+.hero-bands svg { width: 100%; height: 100%; }
+
+.hero-content { position: relative; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--g-mid); color: var(--g-bright);
+  font-family: 'Unbounded', sans-serif; font-size: 10px;
+  font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 4px; margin-bottom: 1.5rem;
+}
+.blink { width: 6px; height: 6px; background: var(--g-bright); border-radius: 50%; animation: blink 1.4s ease-in-out infinite; flex-shrink: 0; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.hero-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(52px, 8.5vw, 108px);
+  font-weight: 900; line-height: 0.93; letter-spacing: -0.02em;
+  color: var(--white); margin-bottom: 1.25rem;
+}
+.t-fire {
+  background: linear-gradient(90deg, var(--f-red) 0%, var(--f-orange) 50%, var(--f-amber) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.t-green { color: var(--g-bright); -webkit-text-fill-color: var(--g-bright); }
+
+.hero-desc { font-size: 16px; color: var(--muted); max-width: 480px; line-height: 1.75; margin-bottom: 2rem; }
+
+/* Delivery highlight banner */
+.del-banner {
+  display: flex; align-items: center; gap: 1.25rem;
+  background: rgba(27,94,32,0.18); border: 1.5px solid var(--g-mid);
+  border-radius: 10px; padding: 1.1rem 1.5rem;
+  margin-bottom: 2rem; max-width: 580px;
+}
+.del-icon {
+  width: 50px; height: 50px; flex-shrink: 0;
+  background: var(--g-mid); border-radius: 9px;
+  display: flex; align-items: center; justify-content: center; font-size: 24px;
+}
+.del-copy-big { font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 3px; }
+.del-copy-sm  { font-size: 12px; color: var(--muted); }
+.del-btn-sm {
+  margin-left: auto; flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--g-mid); color: var(--white);
+  padding: 10px 18px; border-radius: 6px;
+  font-family: 'Unbounded', sans-serif; font-size: 10px;
+  font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+  text-decoration: none; transition: background 0.2s;
+}
+.del-btn-sm:hover { background: var(--g-bright); }
+
+.hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 3.5rem; }
+
+.btn-fire {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(90deg, var(--f-red), var(--f-orange));
+  color: var(--white); padding: 13px 28px; border-radius: 6px;
+  font-family: 'Unbounded', sans-serif; font-size: 11px;
+  font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+  text-decoration: none; transition: filter 0.2s, transform 0.15s;
+}
+.btn-fire:hover { filter: brightness(1.18); transform: translateY(-1px); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--white);
+  border: 1px solid var(--border2); padding: 13px 28px; border-radius: 6px;
+  font-family: 'Unbounded', sans-serif; font-size: 11px;
+  font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+  text-decoration: none; transition: background 0.2s, border-color 0.2s;
+}
+.btn-outline:hover { background: var(--faint); border-color: var(--g-bright); color: var(--g-bright); }
+
+.hero-stats { display: flex; gap: 3.5rem; }
+.stat-num {
+  font-family: 'Unbounded', sans-serif; font-size: 28px; font-weight: 900; line-height: 1;
+  background: linear-gradient(90deg, var(--g-bright), var(--f-amber));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.stat-lbl { font-size: 11px; color: var(--muted); margin-top: 4px; letter-spacing: 0.05em; text-transform: uppercase; }
+
+/* COLOR STRIPE - logo gradient */
+.logo-stripe {
+  height: 6px;
+  background: linear-gradient(90deg,
+    var(--g-dark) 0%,
+    var(--g-bright) 18%,
+    var(--f-amber) 40%,
+    var(--f-orange) 58%,
+    var(--f-red) 75%,
+    var(--g-dark) 100%
+  );
+}
+
+/* SECTION BASE */
+.section-eyebrow {
+  font-family: 'Unbounded', sans-serif; font-size: 10px;
+  font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--g-bright); margin-bottom: 0.6rem;
+}
+.section-title {
+  font-family: 'Unbounded', sans-serif; font-size: clamp(26px, 4vw, 40px);
+  font-weight: 900; color: var(--white); line-height: 1.1; margin-bottom: 0.75rem;
+}
+.section-sub { font-size: 15px; color: var(--muted); max-width: 520px; line-height: 1.7; margin-bottom: 2.5rem; }
+
+/* DELIVERY SECTION */
+#delivery { background: var(--black2); padding: 5.5rem 4rem; }
+
+.del-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
+.d-card {
+  background: var(--black3); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.d-card:hover { border-color: var(--g-mid); transform: translateY(-2px); }
+.d-icon { font-size: 28px; margin-bottom: 0.75rem; }
+.d-title { font-family: 'Unbounded', sans-serif; font-size: 12px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+.d-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+.del-cta {
+  background: linear-gradient(135deg, rgba(27,94,32,0.3) 0%, rgba(14,14,12,0.7) 60%);
+  border: 1.5px solid var(--g-mid); border-radius: 14px; padding: 2.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+}
+.del-cta-title { font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 900; color: var(--white); margin-bottom: 8px; }
+.del-cta-sub { font-size: 14px; color: var(--muted); }
+.del-cta-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--g-mid); color: var(--white);
+  padding: 14px 32px; border-radius: 7px;
+  font-family: 'Unbounded', sans-serif; font-size: 11px;
+  font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; white-space: nowrap; flex-shrink: 0;
+  transition: background 0.2s, transform 0.15s;
+}
+.del-cta-btn:hover { background: var(--g-bright); transform: translateY(-1px); }
+
+/* MENU */
+#menu { background: var(--black); padding: 5.5rem 4rem; }
+
+.menu-tabs {
+  display: flex; gap: 3px; flex-wrap: wrap;
+  background: rgba(255,255,255,0.04); border-radius: 8px; padding: 4px;
+  width: fit-content; margin-bottom: 2rem;
+}
+.tab-btn {
+  padding: 8px 18px; background: none; border: none; cursor: pointer;
+  color: var(--muted); font-family: 'Unbounded', sans-serif;
+  font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  border-radius: 5px; transition: all 0.2s; white-space: nowrap;
+}
+.tab-btn.active { background: linear-gradient(90deg, var(--f-red), var(--f-orange)); color: var(--white); }
+.tab-btn:hover:not(.active) { background: var(--faint); color: var(--white); }
+
+.menu-panel { display: none; }
+.menu-panel.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px; }
+.menu-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 11px 14px; background: var(--faint);
+  border: 0.5px solid var(--border); border-radius: 7px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.menu-item:hover { background: rgba(255,255,255,0.09); border-color: var(--g-mid); }
+.menu-name { font-size: 13px; color: var(--muted); font-weight: 500; }
+.menu-price {
+  font-family: 'Unbounded', sans-serif; font-size: 11px; font-weight: 700;
+  color: var(--f-amber); white-space: nowrap; margin-left: 14px; flex-shrink: 0;
+}
+
+/* LOCATIONS */
+#locations { background: var(--black2); padding: 5.5rem 4rem; }
+
+.locs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; }
+.loc-card {
+  background: var(--black3); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.loc-card:hover { border-color: var(--g-mid); transform: translateY(-3px); }
+.loc-head {
+  border-bottom: 1px solid var(--border); padding: 1.1rem 1.4rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(27,94,32,0.12);
+}
+.loc-num { font-family: 'Unbounded', sans-serif; font-size: 10px; font-weight: 700; color: var(--g-bright); letter-spacing: 0.1em; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 100px;
+  font-family: 'Unbounded', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.06em;
+}
+.badge-247  { background: rgba(216,90,48,0.15); border: 1px solid rgba(216,90,48,0.4); color: var(--f-orange); }
+.badge-late { background: rgba(27,94,32,0.2);   border: 1px solid var(--g-mid);         color: var(--g-bright); }
+.loc-body { padding: 1.4rem; }
+.loc-addr { font-size: 14px; color: var(--white); font-weight: 600; margin-bottom: 6px; line-height: 1.4; }
+.loc-metro { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); margin-bottom: 1rem; }
+.m-dot { width: 8px; height: 8px; background: #e4000f; border-radius: 50%; flex-shrink: 0; }
+.loc-row {
+  display: flex; justify-content: space-between;
+  padding: 7px 0; border-bottom: 0.5px solid var(--border); font-size: 12px;
+}
+.loc-row:last-of-type { border-bottom: none; }
+.loc-rl { color: #636360; }
+.loc-rv { color: var(--muted); font-weight: 600; }
+.loc-foot { padding: 1rem 1.4rem; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+.lbtn {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 9px 10px; border-radius: 6px;
+  font-family: 'Unbounded', sans-serif; font-size: 9px;
+  font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  text-decoration: none; transition: background 0.2s;
+}
+.lbtn-map { background: rgba(255,255,255,0.05); border: 1px solid var(--border2); color: var(--muted); }
+.lbtn-map:hover { color: var(--white); background: var(--faint); }
+.lbtn-del { background: rgba(27,94,32,0.22); border: 1px solid var(--g-mid); color: var(--g-bright); }
+.lbtn-del:hover { background: rgba(27,94,32,0.38); }
+
+/* FOOTER */
+footer {
+  background: var(--black); border-top: 2px solid var(--g-dark);
+  padding: 3rem 4rem; display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
+}
+.footer-left { display: flex; flex-direction: column; gap: 10px; }
+.footer-copy { font-size: 12px; color: #4a4a46; }
+.footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+.footer-links a { font-size: 12px; color: #4a4a46; text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--muted); }
+
+@media (max-width: 768px) {
+  .navbar { padding: 0 1.25rem; }
+  .nav-links { display: none; }
+  .hero { padding: 0 1.25rem 3.5rem; }
+  #delivery, #menu, #locations, footer { padding: 3.5rem 1.25rem; }
+  .del-cta { flex-direction: column; }
+  .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  .del-banner { flex-wrap: wrap; }
+  .del-btn-sm { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden">
+  <defs>
+    <symbol id="g247" viewBox="0 0 340 90">
+      <line x1="0"   y1="10" x2="196" y2="10" stroke="#1B5E20" stroke-width="5.5"/>
+      <line x1="0"   y1="18" x2="196" y2="18" stroke="#43A047" stroke-width="3"/>
+      <line x1="0"   y1="72" x2="196" y2="72" stroke="#1B5E20" stroke-width="5.5"/>
+      <line x1="0"   y1="80" x2="196" y2="80" stroke="#43A047" stroke-width="3"/>
+      <text x="6" y="63" font-family="Arial Black,sans-serif" font-weight="900" font-size="46" fill="#fff" letter-spacing="-1">GRILL</text>
+      <line x1="186" y1="4"  x2="202" y2="85" stroke="#fff"    stroke-width="5.5"/>
+      <g transform="translate(200,6)">
+        <line x1="0" y1="8"  x2="136" y2="8"  stroke="#1B5E20" stroke-width="4"/>
+        <line x1="0" y1="16" x2="136" y2="16" stroke="#2E7D32" stroke-width="3.5"/>
+        <line x1="0" y1="24" x2="136" y2="24" stroke="#43A047" stroke-width="3.5"/>
+        <line x1="0" y1="32" x2="136" y2="32" stroke="#EF9F27" stroke-width="3.5"/>
+        <line x1="0" y1="40" x2="136" y2="40" stroke="#F0751A" stroke-width="3.5"/>
+        <line x1="0" y1="48" x2="136" y2="48" stroke="#D85A30" stroke-width="3.5"/>
+        <line x1="0" y1="56" x2="136" y2="56" stroke="#C0392B" stroke-width="3.5"/>
+        <line x1="0" y1="64" x2="136" y2="64" stroke="#D85A30" stroke-width="3.5"/>
+        <line x1="0" y1="72" x2="136" y2="72" stroke="#2E7D32" stroke-width="3.5"/>
+        <line x1="0" y1="80" x2="136" y2="80" stroke="#1B5E20" stroke-width="4"/>
+        <text x="6" y="66" font-family="Arial Black,sans-serif" font-weight="900" font-size="60" fill="#fff" letter-spacing="-2">247</text>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <a href="#" class="nav-logo"><svg width="130" height="34"><use href="#g247"/></svg></a>
+  <nav><ul class="nav-links">
+    <li><a href="#delivery">Доставка</a></li>
+    <li><a href="#menu">Меню</a></li>
+    <li><a href="#locations">Адреса</a></li>
+  </ul></nav>
+  <a class="nav-del-btn" href="https://eda.yandex.ru/moscow/r/saurma_gril_247" target="_blank">🛵 Заказать доставку</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-bands">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <rect x="-80" y="-20" width="150" height="940" fill="#1B5E20" opacity="0.22" transform="skewX(-12)"/>
+      <rect x="48"  y="-20" width="16"  height="940" fill="#43A047" opacity="0.28" transform="skewX(-12)"/>
+      <rect x="1230" y="-20" width="110" height="940" fill="#C0392B" opacity="0.11" transform="skewX(-12)"/>
+      <rect x="1320" y="-20" width="75"  height="940" fill="#D85A30" opacity="0.09" transform="skewX(-12)"/>
+      <rect x="1390" y="-20" width="55"  height="940" fill="#EF9F27" opacity="0.07" transform="skewX(-12)"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="blink"></span>Работаем 24/7 · Три точки в Москве</div>
+    <h1 class="hero-title">
+      Настоящий<br><span class="t-fire">гриль</span> &amp;<br><span class="t-green">шаурма</span>
+    </h1>
+    <p class="hero-desc">Свежая курица-гриль, щедрая шаурма и домашняя выпечка. Приходите к нам или заказывайте прямо домой.</p>
+
+    <div class="del-banner">
+      <div class="del-icon">🛵</div>
+      <div>
+        <div class="del-copy-big">Доставка через Яндекс Еду</div>
+        <div class="del-copy-sm">Заказывайте онлайн — привезём быстро и горячим</div>
+      </div>
+      <a class="del-btn-sm" href="https://eda.yandex.ru/moscow/r/saurma_gril_247" target="_blank">Заказать →</a>
+    </div>
+
+    <div class="hero-ctas">
+      <a href="#menu" class="btn-fire">↓ Смотреть меню</a>
+      <a href="#locations" class="btn-outline">Найти точку</a>
+    </div>
+
+    <div class="hero-stats">
+      <div><div class="stat-num">4.3+</div><div class="stat-lbl">Рейтинг</div></div>
+      <div><div class="stat-num">3</div><div class="stat-lbl">Точки</div></div>
+      <div><div class="stat-num">24/7</div><div class="stat-lbl">Режим работы</div></div>
+      <div><div class="stat-num">900+</div><div class="stat-lbl">Отзывов</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="logo-stripe"></div>
+
+<!-- DELIVERY -->
+<section id="delivery">
+  <div class="section-eyebrow">Доставка</div>
+  <h2 class="section-title">Привезём домой<br>или в офис</h2>
+  <p class="section-sub">Не хочется выходить? Заказывайте через Яндекс Еду — горячо, быстро и удобно.</p>
+
+  <div class="del-cards">
+    <div class="d-card"><div class="d-icon">⚡</div><div class="d-title">Быстрая доставка</div><div class="d-desc">Шаурма и гриль приедут ещё горячими — готовим быстро</div></div>
+    <div class="d-card"><div class="d-icon">📍</div><div class="d-title">Три точки в городе</div><div class="d-desc">Выберите ближайшую к вам точку и оформите заказ онлайн</div></div>
+    <div class="d-card"><div class="d-icon">💳</div><div class="d-title">Оплата онлайн</div><div class="d-desc">Картой или Яндекс Пэй прямо в приложении — без наличных</div></div>
+    <div class="d-card"><div class="d-icon">🕐</div><div class="d-title">Удобное время</div><div class="d-desc">Большинство точек работают круглосуточно — заказывайте когда удобно</div></div>
+  </div>
+
+  <div class="del-cta">
+    <div>
+      <div class="del-cta-title">Заказать через Яндекс Еду</div>
+      <div class="del-cta-sub">Перейдите в каталог Grill 247 и выберите любимые блюда</div>
+    </div>
+    <a class="del-cta-btn" href="https://eda.yandex.ru/moscow/r/saurma_gril_247" target="_blank">🛵 Открыть меню доставки</a>
+  </div>
+</section>
+
+<div class="logo-stripe"></div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-eyebrow">Прайс-лист</div>
+  <h2 class="section-title">Наше меню</h2>
+  <p class="section-sub">Готовим каждый день — шаурма, горячий гриль, свежая выпечка и напитки.</p>
+
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="switchTab('grill',this)">Гриль</button>
+    <button class="tab-btn" onclick="switchTab('samsa',this)">Самса и пироги</button>
+    <button class="tab-btn" onclick="switchTab('cheburek',this)">Чебуреки</button>
+    <button class="tab-btn" onclick="switchTab('bake',this)">Выпечка</button>
+    <button class="tab-btn" onclick="switchTab('drinks',this)">Напитки</button>
+  </div>
+
+  <div class="menu-panel active" id="panel-grill">
+    <div class="menu-item"><span class="menu-name">Шаурма в обычном лаваше</span><span class="menu-price">300 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Шаурма в сырном лаваше</span><span class="menu-price">310 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Шаурма в арабской пите</span><span class="menu-price">320 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Шаурма в лепёшке</span><span class="menu-price">350 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">+ Сыр</span><span class="menu-price">40 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Курица гриль (целая)</span><span class="menu-price">650 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">+ Лаваш</span><span class="menu-price">30 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Соус томатный</span><span class="menu-price">40 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Соус чесночный</span><span class="menu-price">40 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Салат</span><span class="menu-price">70 ₽</span></div>
+  </div>
+  <div class="menu-panel" id="panel-samsa">
+    <div class="menu-item"><span class="menu-name">Самса с курицей</span><span class="menu-price">120 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Самса с бараниной</span><span class="menu-price">130 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Самса с говядиной</span><span class="menu-price">120 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Самса с тыквой</span><span class="menu-price">100 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Курник</span><span class="menu-price">120 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Хачапури круглый</span><span class="menu-price">180 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Хачапури слоёный</span><span class="menu-price">120 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Пицца</span><span class="menu-price">130 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Пирог с картошкой и грибами</span><span class="menu-price">120 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Пирог с сыром и зеленью</span><span class="menu-price">130 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Пирог с мясом и картошкой</span><span class="menu-price">190 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Пирог с малиновым повидлом</span><span class="menu-price">100 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Пирог с ягодами</span><span class="menu-price">130 ₽</span></div>
+  </div>
+  <div class="menu-panel" id="panel-cheburek">
+    <div class="menu-item"><span class="menu-name">Чебурек с сыром</span><span class="menu-price">110 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Чебурек с говядиной</span><span class="menu-price">110 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Беляш с говядиной</span><span class="menu-price">110 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Сосиска в тесте печёная</span><span class="menu-price">90 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Сосиска в тесте жареная</span><span class="menu-price">90 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Сосиска в тесте с картошкой</span><span class="menu-price">100 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Сосиска в тесте с сыром</span><span class="menu-price">100 ₽</span></div>
+  </div>
+  <div class="menu-panel" id="panel-bake">
+    <div class="menu-item"><span class="menu-name">Пирожок с картошкой жареный</span><span class="menu-price">80 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Пирожок с картошкой печёный</span><span class="menu-price">80 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Пирожок с капустой жареный</span><span class="menu-price">70 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Пирожок с капустой печёный</span><span class="menu-price">70 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Пирожок с яблоком и корицей</span><span class="menu-price">95 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Запеканка с творогом</span><span class="menu-price">140 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Сметанник</span><span class="menu-price">140 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Штрудель с вишней</span><span class="menu-price">140 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Штрудель с яблоком</span><span class="menu-price">110 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Венгерка с вишней</span><span class="menu-price">110 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Улитка с корицей</span><span class="menu-price">110 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Улитка с изюмом</span><span class="menu-price">110 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Кекс с изюмом</span><span class="menu-price">100 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Багет чесночный с сыром</span><span class="menu-price">100 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Ватрушка с творогом</span><span class="menu-price">85 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Ватрушка с повидлом</span><span class="menu-price">85 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Сочник</span><span class="menu-price">85 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Булка с маком</span><span class="menu-price">90 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Пончик</span><span class="menu-price">50 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Лепёшка тандырная</span><span class="menu-price">50 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Лепёшка шоти</span><span class="menu-price">60 ₽</span></div>
+  </div>
+  <div class="menu-panel" id="panel-drinks">
+    <div class="menu-item"><span class="menu-name">Кола 0,5 л</span><span class="menu-price">150 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Фанта 0,5 л</span><span class="menu-price">150 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Чай Рич 0,5 л</span><span class="menu-price">130 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Палпи 0,5 л</span><span class="menu-price">130 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">БонАква 0,5 л</span><span class="menu-price">70 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Адреналин 0,5 л</span><span class="menu-price">170 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Лит Энерджи 0,5 л</span><span class="menu-price">170 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Бёрн 0,5 л</span><span class="menu-price">160 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Драйв 0,5 л</span><span class="menu-price">140 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Тан 0,5 л</span><span class="menu-price">110 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Чай чёрный</span><span class="menu-price">50 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Чай зелёный</span><span class="menu-price">50 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Кофе чёрный растворимый</span><span class="menu-price">50 ₽</span></div>
+    <div class="menu-item"><span class="menu-name">Кофе 3 в 1</span><span class="menu-price">50 ₽</span></div>
+  </div>
+</section>
+
+<div class="logo-stripe"></div>
+
+<!-- LOCATIONS -->
+<section id="locations">
+  <div class="section-eyebrow">Адреса</div>
+  <h2 class="section-title">Три точки в Москве</h2>
+  <p class="section-sub">Приходите сами или заказывайте доставку — найдите ближайшую к вам точку.</p>
+
+  <div class="locs-grid">
+    <div class="loc-card">
+      <div class="loc-head"><span class="loc-num">ТОЧКА 01</span><span class="badge badge-247">24 / 7</span></div>
+      <div class="loc-body">
+        <div class="loc-addr">Ленинградское шоссе, 84с1</div>
+        <div class="loc-metro"><span class="m-dot"></span>Речной вокзал · 810 м</div>
+        <div class="loc-row"><span class="loc-rl">Режим</span><span class="loc-rv">Круглосуточно</span></div>
+        <div class="loc-row"><span class="loc-rl">Рейтинг</span><span class="loc-rv">★ 4.4 · 213 отз.</span></div>
+        <div class="loc-row"><span class="loc-rl">Средний чек</span><span class="loc-rv">130–140 ₽</span></div>
+      </div>
+      <div class="loc-foot">
+        <a class="lbtn lbtn-map" href="https://yandex.ru/maps/org/grill_247/208343327816/" target="_blank">На карте</a>
+        <a class="lbtn lbtn-del" href="https://eda.yandex.ru/moscow/r/saurma_gril_247" target="_blank">🛵 Доставка</a>
+      </div>
+    </div>
+    <div class="loc-card">
+      <div class="loc-head"><span class="loc-num">ТОЧКА 02</span><span class="badge badge-247">24 / 7</span></div>
+      <div class="loc-body">
+        <div class="loc-addr">ул. Академика Королёва, 8А</div>
+        <div class="loc-metro"><span class="m-dot"></span>ВДНХ · 1.3 км</div>
+        <div class="loc-row"><span class="loc-rl">Режим</span><span class="loc-rv">Круглосуточно</span></div>
+        <div class="loc-row"><span class="loc-rl">Рейтинг</span><span class="loc-rv">★ 4.3 · 266 отз.</span></div>
+        <div class="loc-row"><span class="loc-rl">Доставка</span><span class="loc-rv">Яндекс Еда</span></div>
+      </div>
+      <div class="loc-foot">
+        <a class="lbtn lbtn-map" href="https://yandex.ru/maps/-/CPgLY44M" target="_blank">На карте</a>
+        <a class="lbtn lbtn-del" href="https://eda.yandex.ru/moscow/r/saurma_gril_247" target="_blank">🛵 Доставка</a>
+      </div>
+    </div>
+    <div class="loc-card">
+      <div class="loc-head"><span class="loc-num">ТОЧКА 03</span><span class="badge badge-late">До 23:00</span></div>
+      <div class="loc-body">
+        <div class="loc-addr">Каргопольская ул., 14к1</div>
+        <div class="loc-metro"><span class="m-dot"></span>Отрадное · 860 м</div>
+        <div class="loc-row"><span class="loc-rl">Режим</span><span class="loc-rv">До 23:00</span></div>
+        <div class="loc-row"><span class="loc-rl">Рейтинг</span><span class="loc-rv">★ 4.2 · 397 отз.</span></div>
+        <div class="loc-row"><span class="loc-rl">Средний чек</span><span class="loc-rv">220–240 ₽</span></div>
+      </div>
+      <div class="loc-foot">
+        <a class="lbtn lbtn-map" href="https://yandex.ru/maps/-/CPgLY63p" target="_blank">На карте</a>
+        <a class="lbtn lbtn-del" href="https://eda.yandex.ru/moscow/r/saurma_gril_247" target="_blank">🛵 Доставка</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <svg width="110" height="30"><use href="#g247"/></svg>
+    <span class="footer-copy">© 2025 Grill 247 · Москва · Три точки в городе</span>
+  </div>
+  <div class="footer-links">
+    <a href="#delivery">Доставка</a>
+    <a href="#menu">Меню</a>
+    <a href="#locations">Адреса</a>
+    <a href="https://eda.yandex.ru/moscow/r/saurma_gril_247" target="_blank">Яндекс Еда</a>
+  </div>
+</footer>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
